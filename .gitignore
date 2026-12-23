@@ -1,0 +1,28 @@
+# Java / Maven
+backend/target/
+backend/*.log
+*.class
+*.jar
+*.war
+
+# Node / Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/npm-debug.log*
+
+# Environment & secrets
+.env
+*.env.local
+application-local.properties
+database/backup-*.sql
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store

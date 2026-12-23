@@ -1,0 +1,214 @@
+{
+  "info": {
+    "name": "Property Rental & Lease Administration API",
+    "description": "Complete CRUD, workflow, and negative test collection for the Spring Boot REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" }
+  ],
+  "item": [
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "GET Dashboard Summary (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/summary" }
+        }
+      ]
+    },
+    {
+      "name": "Properties",
+      "item": [
+        {
+          "name": "GET All Properties (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/properties?page=0&size=10" }
+        },
+        {
+          "name": "GET Property by ID (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/properties/1" }
+        },
+        {
+          "name": "GET Property Units (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/properties/1/units" }
+        },
+        {
+          "name": "POST Create Property (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/properties",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyCode\": \"PROP-MUM-01\",\n  \"propertyName\": \"Malabar Enclave\",\n  \"propertyType\": \"Residential\",\n  \"address\": \"10 Nepean Sea Road\",\n  \"city\": \"Mumbai\",\n  \"managerName\": \"Sunita Rao\",\n  \"active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE Property with Active Leases - Rejected (409)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/properties/1" }
+        }
+      ]
+    },
+    {
+      "name": "Units",
+      "item": [
+        {
+          "name": "GET Vacant Units (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/units?status=VACANT&page=0&size=20" }
+        },
+        {
+          "name": "POST Create Unit with OCCUPIED manually - Rejected (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/units",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": 1,\n  \"unitNumber\": \"A-999\",\n  \"floor\": 9,\n  \"bedrooms\": 2,\n  \"monthlyRent\": 30000,\n  \"unitStatus\": \"OCCUPIED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE Unit with Lease History - Rejected (409)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/units/1" }
+        }
+      ]
+    },
+    {
+      "name": "Tenants",
+      "item": [
+        {
+          "name": "GET Search Tenants (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/tenants?search=Aarav&page=0&size=10" }
+        },
+        {
+          "name": "POST Create Tenant (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/tenants",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenantCode\": \"TEN-2001\",\n  \"fullName\": \"Kiran Kulkarni\",\n  \"phone\": \"9876501234\",\n  \"email\": \"kiran.kulkarni@example.in\",\n  \"currentAddress\": \"18 Shivaji Nagar, Pune\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE Tenant with History - Rejected (409)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/tenants/1" }
+        }
+      ]
+    },
+    {
+      "name": "Leases",
+      "item": [
+        {
+          "name": "GET Leases Expiring in 60 Days (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/leases?expiringDays=60&page=0&size=20" }
+        },
+        {
+          "name": "POST Overlapping Lease - Rejected (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/leases",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaseNumber\": \"LSE-OVERLAP-1\",\n  \"unitId\": 1,\n  \"tenantId\": 9,\n  \"startDate\": \"2026-12-20\",\n  \"endDate\": \"2027-06-20\",\n  \"monthlyRent\": 28000,\n  \"depositAmount\": 84000\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Invalid Lease Dates - Rejected (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/leases",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaseNumber\": \"LSE-BAD-DATE\",\n  \"unitId\": 14,\n  \"tenantId\": 9,\n  \"startDate\": \"2027-05-01\",\n  \"endDate\": \"2027-04-01\",\n  \"monthlyRent\": 27000,\n  \"depositAmount\": 50000\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Renew Lease (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/leases/1/renew",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaseNumber\": \"LSE-2027-R01\",\n  \"endDate\": \"2028-01-31\",\n  \"monthlyRent\": 30000,\n  \"depositAmount\": 90000\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Terminate Lease (200)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/leases/8/terminate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"terminationDate\": \"2026-12-23\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE Started Lease - Rejected (409)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/leases/1" }
+        }
+      ]
+    },
+    {
+      "name": "Maintenance Requests",
+      "item": [
+        {
+          "name": "GET Maintenance Queue (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/maintenance-requests?page=0&size=20" }
+        },
+        {
+          "name": "POST Request Without Active Lease - Rejected (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/maintenance-requests",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitId\": 14,\n  \"tenantId\": 9,\n  \"requestDate\": \"2026-12-23\",\n  \"issueCategory\": \"Plumbing\",\n  \"description\": \"Test request on vacant unit\",\n  \"priority\": \"LOW\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Skip Status Step (OPEN -> IN_PROGRESS) - Rejected (409)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/maintenance-requests/1/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_PROGRESS\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Advance Status (OPEN -> ASSIGNED) (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/maintenance-requests/1/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ASSIGNED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE Non-OPEN Request - Rejected (409)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/maintenance-requests/2" }
+        }
+      ]
+    }
+  ]
+}
