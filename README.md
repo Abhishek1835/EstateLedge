@@ -84,7 +84,7 @@ All list endpoints support `search`, entity-specific filters, `page`, `size`, `s
 1. **Dates & Money:** `endDate > startDate`, `monthlyRent > 0`, `depositAmount >= 0`.
 2. **No Overlap:** Non-terminated leases on the same unit cannot overlap (`newStart <= existingEnd AND newEnd >= existingStart`). Enforced on create, edit, and renew with a `PESSIMISTIC_WRITE` row lock on `rental_units`.
 3. **Active Only:** Leases cannot be created on `INACTIVE` units or inactive properties.
-4. **Automatic Occupancy:** Lease status follows dates; unit status (`VACANT` vs `OCCUPIED`) is recalculated after every lease change, on startup, and daily via `@Scheduled`. Users cannot set `OCCUPIED` manually.
+4. **Automatic Occupancy:** Lease status follows dates; unit status (`VACANT` VS `OCCUPIED`) is recalculated after every lease change, on startup, and daily via `@Scheduled`. Users cannot set `OCCUPIED` manually.
 5. **Renew & Terminate:** Renewal starts `oldEndDate + 1 day`. Early termination sets status `TERMINATED`, sets `endDate` to the termination date, and frees the unit.
 6. **Maintenance Workflow:** Forward-only (`OPEN -> ASSIGNED -> IN_PROGRESS -> RESOLVED`); `resolutionNotes` required to resolve. Creation requires an `ACTIVE` lease for that tenant on that unit.
 7. **Deletion / Deactivation:**
@@ -95,4 +95,4 @@ All list endpoints support `search`, entity-specific filters, `page`, `size`, `s
    - Maintenance requests can be deleted only while `OPEN`.
 
 ## My contribution
-I have successfully cloned and updated this repository
+I have successfully cloned and updated this repository.
