@@ -3,7 +3,6 @@
 **Student Name:** `[YOUR NAME]`  
 **Student ID:** `[YOUR ID]`  
 **Batch:** `[YOUR BATCH]`  
-**Submission Date:** `[DD-MM-YYYY]`
 
 ---
 
