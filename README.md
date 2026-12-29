@@ -90,7 +90,7 @@ All list endpoints support `search`, entity-specific filters, `page`, `size`, `s
 7. **Deletion / Deactivation:**
    - Units/tenants with lease or maintenance history cannot be deleted (`409`).
    - Properties with units are deactivated (not deleted); blocked if any unit has an `ACTIVE` or `UPCOMING` lease (`409`).
-   - Units without active/upcoming leases can be set `INACTIVE`.
+   - Units without active or upcoming leases can be set `INACTIVE`.
    - Leases can be deleted only if not started (`startDate > today`); otherwise terminate them.
    - Maintenance requests can be deleted only while `OPEN`.
 
