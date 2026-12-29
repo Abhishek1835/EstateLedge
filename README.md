@@ -1,8 +1,8 @@
 # Property Rental and Lease Administration System
 
-**Student Name:** `[YOUR NAME]`  
-**Student ID:** `[YOUR ID]`  
-**Batch:** `[YOUR BATCH]`  
+**Student Name:** `AAISHA YADAV | ABEER AGRAWAL | ABHISHEK BIRADAR | ADITI KHARE`  
+**Student ID:** `1BM25AI001 | 1BM25AI002 | 1BM25AI005 | 1BM25AI012`  
+**Batch:** `BE AI/ML 2029`  
 
 ---
 
