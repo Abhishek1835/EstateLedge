@@ -94,3 +94,6 @@ All list endpoints support `search`, entity-specific filters, `page`, `size`, `s
    - Units without active/upcoming leases can be set `INACTIVE`.
    - Leases can be deleted only if not started (`startDate > today`); otherwise terminate them.
    - Maintenance requests can be deleted only while `OPEN`.
+
+## My contribution
+I have successfully cloned and updated this repository
